@@ -4,7 +4,7 @@
 local ADDON = ...
 local CS = {}
 _G.CraftScout = CS
-CS.VERSION = "0.2.0"
+CS.VERSION = "0.3.0"
 
 -------------------------------------------------------------------------------
 -- helpers

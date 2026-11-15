@@ -8,6 +8,8 @@ A profession helper for **WoW Forever**. One window, one tab per profession, sho
 - **Learn now**: recipes you don't know yet that you can already learn and that would give skill-ups, with where to get them (nearest trainer or vendor, drop, quest...). Click to set a waypoint.
 - **Coming up**: recipes that unlock in the next few skill points.
 - **Disenchant tooltips** (Enchanters): what an item disenchants into, which results your skill-ups need, and a **sell or disenchant** suggestion.
+- **Crafting mat tooltips**: on leather, cloth, dust, bars and other mats, which of your known skill-up recipes use them and whether you have enough.
+- **Skinning tooltips**: on beasts, the skinning skill needed, your skill-up chance and the leather they typically drop.
 
 Recipe names are colored by skill-up chance: orange, yellow, green.
 
@@ -64,6 +66,28 @@ Disenchant: Soul Dust for Enchant Bracer - Stamina (+3 more)
 - Otherwise it suggests **Sell** and shows the vendor price.
 - Lesser and greater essences count for each other, since they convert 3:1.
 
+### Crafting mat and skinning tooltips
+
+For every crafting profession you have (Leatherworking, Tailoring, Enchanting...), mats get a section like:
+
+```
+Leatherworking: used by 3 skill-ups (you have 6)
+    Light Armor Kit  x1
+    Embossed Leather Gloves  x3
+    Fine Leather Belt  x6
+```
+
+Recipe names are colored by skill-up chance. The `x` number is how many one craft needs: green if you have enough, red if not. Only recipes you know count, so open each profession window once.
+
+With **Skinning**, beast and dragonkin tooltips show:
+
+```
+Skinning: yellow (needs 150)
+    typically Heavy Leather (used by 4 skill-ups)
+```
+
+The requirement uses Classic's rules: 1 up to level 10, (level - 10) x 10 up to level 20, then level x 5. The color is your skill-up chance: orange below requirement + 25, yellow below + 50, green below + 100, then gray. The typical leather is a rough guide by mob level, and not every beast can be skinned. Creature types are matched in English, so this part only works on an English client for now.
+
 ## Options
 
 Esc → Options → AddOns → **CraftScout**: window lock and opacity, count bank items, hide opposite-faction NPCs, which sections to show, drop-only recipes, how far ahead "Coming up" looks, rows per section, and the disenchant tooltip and suggestion.
@@ -77,6 +101,7 @@ WoW Forever is new and its data isn't fully documented yet. CraftScout says when
 - **Rank rules** use Classic's: Journeyman at 50 skill and level 10, Expert at 125 and level 20, Artisan at 200 and level 35. They aren't confirmed for Forever.
 - **Recipe sources and some skill requirements** come from LibProfessionDB. Where nothing Forever-specific exists, the library uses Classic data, and the tooltip notes that the source is unconfirmed.
 - **Trainer ranks** are guesses from their titles until you visit them (see setup above).
+- **Skinning requirements, skill-up colors and leather types** use Classic rules and are approximate.
 - **Disenchant results**: which item levels give which mats comes from the Forever game files. The percentages and quantities are Classic numbers. The Enchanting skill needed to disenchant each item level also uses Classic rules.
 
 If something looks wrong, a report with the recipe or item name and what the trainer or tooltip actually showed in game is very helpful.

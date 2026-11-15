@@ -35,6 +35,12 @@ local PAGES = {
               fmt = function(v) return tostring(v) end },
             { type = "slider", key = "maxRows", label = "Max rows per section", min = 5, max = 60, step = 5,
               fmt = function(v) return tostring(v) end },
+            { type = "header", label = "Tooltips" },
+            { type = "check", key = "matTooltip", label = "Crafting mats: show which of your skill-ups use them",
+              tip = "Works for every crafting profession you have (Leatherworking, Tailoring, Enchanting...). "
+                .. "Only known recipes count, so open each profession window once." },
+            { type = "check", key = "skinTooltip", label = "Beasts: skinning skill needed and typical leather",
+              tip = "Only on characters with Skinning. Uses Classic rules (level x5 above 20); not confirmed on Forever." },
             { type = "header", label = "Disenchanting (item tooltips)" },
             { type = "check", key = "deTooltip", label = "Show what items disenchant into",
               tip = "Odds use Forever's disenchant brackets with Classic-derived chances (not measured on Forever)." },

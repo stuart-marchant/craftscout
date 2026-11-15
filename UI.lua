@@ -22,6 +22,9 @@ CS.DEFAULTS = {
     deTooltip = true,         -- add disenchant results to item tooltips
     deAdvice = true,          -- sell / disenchant suggestion
     deOnlyEnchanters = true,  -- only on characters with Enchanting
+    -- Tooltips.lua
+    matTooltip = true,        -- crafting mats: which of your skill-ups use them
+    skinTooltip = true,       -- beasts: skinning requirement and typical leather
 }
 
 local function initUI()
