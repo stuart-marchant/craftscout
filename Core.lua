@@ -4,7 +4,7 @@
 local ADDON = ...
 local CS = {}
 _G.CraftScout = CS
-CS.VERSION = "0.3.0"
+CS.VERSION = "0.3.1"
 
 -------------------------------------------------------------------------------
 -- helpers
@@ -175,8 +175,29 @@ function CS.Color(r, skill)
     if skill < req then return "locked" end
     if skill >= d[4] then return "gray" end
     if skill >= d[3] then return "green" end
-    if skill >= d[2] then return "yellow" end
+    -- Forever data often has no orange threshold (1), which makes the DB's yellow far too low;
+    -- estimate it as halfway between the requirement and green, like Classic does
+    local yellow = d[2]
+    if (d[1] or 0) <= 1 and req > 1 then yellow = math.min(d[3], math.floor((req + d[3]) / 2)) end
+    if skill >= yellow then return "yellow" end
     return "orange"
+end
+
+-- colour for a recipe you KNOW. Uses the colour the game showed in your profession window when
+-- your skill was the same; otherwise the DB's green/grey thresholds (from Forever's client data).
+-- A known recipe is never "locked": the DB's learn requirement is often borrowed from Classic.
+function CS.KnownColor(profId, rid, r, skill)
+    local g = cdb and cdb.gameColor and cdb.gameColor[profId] and cdb.gameColor[profId][rid]
+    if g and g.s == skill then return g.c end
+    local d = r and r.difficulty
+    if type(d) == "table" and d[4] then
+        if skill >= d[4] then return "gray" end
+        if skill >= d[3] then return "green" end
+    end
+    if g then return g.c end
+    local c = CS.Color(r, skill)
+    if c == "locked" or c == "unknown" then return "orange" end
+    return c
 end
 CS.COLOR_ORDER = { orange = 1, yellow = 2, green = 3, unknown = 4, gray = 5, locked = 6 }
 CS.COLOR_HEX = { orange = "ffff8040", yellow = "ffffff00", green = "ff40c040", gray = "ff808080",
@@ -339,6 +360,9 @@ local function openProfession()
     if type(base) == "table" and base.professionName and base.professionName ~= "" then return base end
 end
 
+-- Enum.TradeskillRelativeDifficulty: Optimal, Medium, Easy, Trivial
+local REL_COLOR = { [0] = "orange", [1] = "yellow", [2] = "green", [3] = "gray" }
+
 function CS.ScanOpenProfession()
     local T = C_TradeSkillUI
     if not (T and T.GetRecipeInfo) or not cdb then return end
@@ -354,6 +378,12 @@ function CS.ScanOpenProfession()
     if not listFn then return end
     local ids = try(listFn) or {}
     local known = cdb.known[profId] or {}
+    cdb.gameColor = cdb.gameColor or {}
+    local colors = cdb.gameColor[profId] or {}
+    local skillNow = S(p.skillLevel)
+    if not skillNow then
+        for _, pp in ipairs(CS.GetPlayerProfessions()) do if pp.id == profId then skillNow = pp.rank end end
+    end
     local n = 0
     for _, id in ipairs(ids) do
         local info = try(T.GetRecipeInfo, id)
@@ -363,9 +393,15 @@ function CS.ScanOpenProfession()
             if not owner or owner == profId then
                 known[id] = true
                 n = n + 1
+                -- the game's own skill-up colour: more reliable than the DB's thresholds on Forever
+                local rel = S(info.relativeDifficulty)
+                if type(rel) == "number" and REL_COLOR[rel] and skillNow then
+                    colors[id] = { c = REL_COLOR[rel], s = skillNow }
+                end
             end
         end
     end
+    cdb.gameColor[profId] = colors
     if n > 0 then
         cdb.known[profId] = known  -- additive merge: a filtered list can't remove recipes
         cdb.scannedAt[profId] = time()

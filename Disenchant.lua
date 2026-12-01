@@ -54,7 +54,7 @@ function CS.EnchantingNeeds()
         local ui = CS.GetUI and CS.GetUI() or {}
         for rid, r in pairs(lib:GetRecipes(ENCHANTING) or {}) do
             local isKnown = known[rid] or (lib.IsAutoTaughtRecipe and lib:IsAutoTaughtRecipe(rid))
-            local col = CS.Color(r, out.skill or 0)
+            local col = isKnown and CS.KnownColor(ENCHANTING, rid, r, out.skill or 0) or "locked"
             if isKnown and (col == "orange" or col == "yellow" or col == "green") and type(r.reagents) == "table" then
                 for mat, n in pairs(r.reagents) do
                     local have = CS.ItemCount(mat, ui.includeBank)

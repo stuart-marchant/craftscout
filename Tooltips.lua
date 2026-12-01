@@ -33,7 +33,7 @@ local function buildUses()
             known = known or {}
             for rid, r in pairs(recipes) do
                 local isKnown = known[rid] or (lib.IsAutoTaughtRecipe and lib:IsAutoTaughtRecipe(rid))
-                local col = CS.Color(r, p.rank or 0)
+                local col = isKnown and CS.KnownColor(p.id, rid, r, p.rank or 0) or "locked"
                 if isKnown and (col == "orange" or col == "yellow" or col == "green") and type(r.reagents) == "table" then
                     for mat, n in pairs(r.reagents) do
                         local byProf = out[mat] or {}
@@ -55,7 +55,7 @@ local function buildUses()
             for _, e in pairs(byProf) do
                 table.sort(e.recipes, function(a, b)
                     if a.color ~= b.color then return CO[a.color] < CO[b.color] end
-                    return a.need > b.need
+                    return a.need < b.need
                 end)
             end
         end

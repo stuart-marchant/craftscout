@@ -2,7 +2,7 @@
 ## Title: CraftScout
 ## Notes: Profession helper: skill-up crafts you have mats for, trainers for your next rank, recipes to learn and where. /craftscout
 ## Author: Stuart + Claude
-## Version: 0.3.0
+## Version: 0.3.1
 ## IconTexture: Interface\Icons\Trade_Tailoring
 ## AddonCompartmentFunc: CraftScout_OnCompartmentClick
 ## OptionalDeps: Questie, TomTom, ProfessionDB

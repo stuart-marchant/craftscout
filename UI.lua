@@ -123,7 +123,7 @@ function CS.BuildModel(prof)
     local recipes = lib:GetRecipes(prof.id) or {}
     for rid, r in pairs(recipes) do
         local isKnown = known[rid] or (lib.IsAutoTaughtRecipe and lib:IsAutoTaughtRecipe(rid))
-        local col = CS.Color(r, skill)
+        local col = isKnown and CS.KnownColor(prof.id, rid, r, skill) or CS.Color(r, skill)
         if isKnown then
             if col == "orange" or col == "yellow" or col == "green" then
                 local craftable, missing, list = CS.Reagents(r, ui.includeBank)
